@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>MAMABARI SATRABASH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<section id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-mark">ম</div><p class="eyebrow">মেস ব্যবস্থাপনা ব্যবস্থা</p><h1>MAMABARI<br>SATRABASH</h1>
+    <p class="muted">আপনার মিল, টাকা ও চালের হিসাব—এক জায়গায়</p>
+    <div class="tabs"><button class="tab active" data-tab="login">লগইন</button><button class="tab" data-tab="register">নতুন অ্যাকাউন্ট</button></div>
+    <form id="loginForm" class="form">
+      <label>ইমেইল<input name="email" type="email" required placeholder="আপনার ইমেইল"></label>
+      <label>পাসওয়ার্ড<input name="password" type="password" required placeholder="পাসওয়ার্ড"></label>
+      <button class="primary wide">লগইন করুন</button>
+      <button type="button" id="forgot" class="link">পাসওয়ার্ড ভুলে গেছেন?</button>
+    </form>
+    <form id="registerForm" class="form hidden">
+      <label>পূর্ণ নাম<input name="name" required placeholder="আপনার নাম"></label>
+      <div class="two"><label>রুম নম্বর<input name="room" required placeholder="যেমন: ২০৩"></label><label>শ্রেণি<input name="class_name" required placeholder="যেমন: একাদশ"></label></div>
+      <label>ইমেইল<input name="email" type="email" required placeholder="আপনার ইমেইল"></label>
+      <label>পাসওয়ার্ড<input name="password" type="password" minlength="8" required placeholder="কমপক্ষে ৮ অক্ষর"></label>
+      <button class="primary wide">অ্যাকাউন্ট তৈরি করুন</button>
+      <p class="hint">নিবন্ধনের পর অ্যাডমিন অনুমোদন দিলে ব্যবহার করতে পারবেন।</p>
+    </form>
+    <p id="authMsg" class="hint"></p>
+  </div>
+</section>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand"><span class="brand-mark small">ম</span><div><b>MAMABARI</b><small>SATRABASH</small></div></div>
+    <div class="user-mini"><div class="avatar" id="avatar">ম</div><div><b id="sideName">আবাসিক</b><small id="sideRole">আবাসিক</small></div></div>
+    <nav id="nav">
+      <button class="nav-btn active" data-page="overview">▦ <span>ড্যাশবোর্ড</span></button>
+      <button class="nav-btn" data-page="meal">◷ <span>আজকের মিল</span></button>
+      <button class="nav-btn" data-page="finance">৳ <span>টাকার হিসাব</span></button>
+      <button class="nav-btn" data-page="rice">♧ <span>চালের হিসাব</span></button>
+      <button class="nav-btn" data-page="history">▤ <span>মিলের ইতিহাস</span></button>
+      <button class="nav-btn admin-only hidden" data-page="residents">♙ <span>আবাসিক ব্যবস্থাপনা</span></button>
+      <button class="nav-btn admin-only hidden" data-page="adminmeal">☷ <span>সবার আজকের মিল</span></button>
+      <button class="nav-btn admin-only hidden" data-page="adminfinance">＋ <span>টাকা যোগ</span></button>
+      <button class="nav-btn admin-only hidden" data-page="adminrice">♧ <span>চাল ব্যবস্থাপনা</span></button>
+      <button class="nav-btn admin-only hidden" data-page="reports">▥ <span>রিপোর্ট</span></button>
+    </nav>
+    <div class="side-bottom"><button id="themeBtn" class="ghost wide">◐ থিম পরিবর্তন</button><button id="logout" class="logout wide">↪ লগআউট</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="dateLabel">আজকের হিসাব</p><h2 id="pageTitle">ড্যাশবোর্ড</h2></div><div class="top-actions"><span class="live-dot">লাইভ</span><button id="mobileTheme" class="icon-btn">◐</button></div></header>
+    <div id="pendingBanner" class="notice hidden">আপনার অ্যাকাউন্ট এখনো অনুমোদিত হয়নি। অনুমোদনের জন্য মেস অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</div>
+    <section id="page-overview" class="page">
+      <div class="welcome"><div><p class="eyebrow">স্বাগতম</p><h2 id="welcomeName">আসসালামু আলাইকুম</h2><p>আপনার মেসের দৈনিক হিসাব এক নজরে দেখুন।</p></div><div class="welcome-icon">✦</div></div>
+      <div class="stats">
+        <article class="stat"><span>বর্তমান ব্যালেন্স</span><strong id="sBalance">৳০</strong><small>আপনার অ্যাকাউন্টে</small></article>
+        <article class="stat"><span>মোট মিল</span><strong id="sMeals">০</strong><small>চার্জ হওয়া মিল</small></article>
+        <article class="stat"><span>মোট মিল খরচ</span><strong id="sCost">৳০</strong><small>প্রতি মিল ৳৪০</small></article>
+        <article class="stat"><span>অবশিষ্ট চাল</span><strong id="sRice">০ কেজি</strong><small>আপনার বরাদ্দ</small></article>
+      </div>
+      <div class="grid-two"><article class="panel"><div class="panel-head"><div><p class="eyebrow">আজকের অবস্থা</p><h3>আপনার মিল</h3></div><span id="mealBadge" class="badge neutral">নির্বাচন হয়নি</span></div><div class="meal-big" id="mealBig">—</div><p id="mealHelp" class="muted">রাত ১২টা থেকে সকাল ১০টার মধ্যে মিল নির্বাচন করুন।</p><button class="primary" data-goto="meal">মিল নির্বাচন করুন</button></article>
+      <article class="panel"><p class="eyebrow">সময়সীমা</p><h3>মিল ON/OFF করার সময়</h3><div class="time-range"><b>রাত ১২:০০</b><span>→</span><b>সকাল ১০:০০</b></div><p class="muted">বাংলাদেশ সময় অনুযায়ী প্রতিদিন নতুন মিল নির্বাচন শুরু হয়। সময় শেষ হলে নির্বাচন বন্ধ হবে।</p></article></div>
+      <article class="panel"><div class="panel-head"><h3>সাম্প্রতিক লেনদেন</h3><button class="link" data-goto="finance">সব দেখুন</button></div><div id="recentTransactions" class="table-wrap">লোড হচ্ছে…</div></article>
+    </section>
+    <section id="page-meal" class="page hidden"><div class="panel narrow"><p class="eyebrow">দৈনিক মিল</p><h3>আজকের মিল নির্বাচন</h3><p id="mealDate" class="muted"></p><div class="status-card"><span>বর্তমান অবস্থা</span><strong id="mealStatusText">লোড হচ্ছে…</strong><small id="mealCountdown"></small></div><div class="choice-row"><button id="mealOn" class="choice on">✓ মিল ON</button><button id="mealOff" class="choice off">✕ মিল OFF</button></div><p class="hint">মিল ON থাকলে সকাল ১০টায় ৳৪০ চার্জ হবে। OFF থাকলে কোনো টাকা কাটা হবে না। সকাল ১০টার পর পরিবর্তন করা যাবে না।</p></div></section>
+    <section id="page-finance" class="page hidden"><div class="stats"><article class="stat"><span>বর্তমান ব্যালেন্স</span><strong id="fBalance">৳০</strong></article><article class="stat"><span>মোট জমা</span><strong id="fDeposit">৳০</strong></article><article class="stat"><span>মোট মিল খরচ</span><strong id="fCharge">৳০</strong></article><article class="stat"><span>বকেয়া</span><strong id="fDue">৳০</strong></article></div><article class="panel"><h3>লেনদেনের ইতিহাস</h3><div id="transactions" class="table-wrap"></div></article></section>
+    <section id="page-rice" class="page hidden"><div class="stats"><article class="stat"><span>মোট চাল পেয়েছেন</span><strong id="rAllocated">০ কেজি</strong></article><article class="stat"><span>ব্যবহৃত চাল</span><strong id="rConsumed">০ কেজি</strong></article><article class="stat"><span>অবশিষ্ট চাল</span><strong id="rRemaining">০ কেজি</strong></article></div><article class="panel"><h3>চাল পাওয়ার ইতিহাস</h3><div id="riceHistory" class="table-wrap"></div></article></section>
+    <section id="page-history" class="page hidden"><article class="panel"><h3>মিলের ইতিহাস</h3><div class="table-wrap" id="mealHistory"></div></article></section>
+    <section id="page-residents" class="page hidden"><article class="panel"><div class="panel-head"><h3>আবাসিক ব্যবস্থাপনা</h3><input id="residentSearch" class="search" placeholder="নাম বা রুম খুঁজুন"></div><div id="residentsTable" class="table-wrap"></div></article></section>
+    <section id="page-adminmeal" class="page hidden"><div class="stats"><article class="stat"><span>মোট আবাসিক</span><strong id="aTotal">০</strong></article><article class="stat"><span>মিল ON</span><strong id="aOn">০</strong></article><article class="stat"><span>মিল OFF</span><strong id="aOff">০</strong></article><article class="stat"><span>আজকের চার্জ</span><strong id="aCharge">৳০</strong></article></div><article class="panel"><h3>সবার আজকের মিল</h3><div id="adminMealTable" class="table-wrap"></div></article></section>
+    <section id="page-adminfinance" class="page hidden"><article class="panel narrow"><p class="eyebrow">অ্যাডমিন</p><h3>আবাসিকের অ্যাকাউন্টে টাকা যোগ</h3><form id="depositForm" class="form"><label>আবাসিক নির্বাচন<select id="depositResident" required></select></label><label>টাকার পরিমাণ<input id="depositAmount" type="number" min="1" step="1" required placeholder="যেমন ৫০০"></label><label>পেমেন্ট পদ্ধতি<select id="depositMethod"><option>নগদ</option><option>বিকাশ</option><option>নগদ (Nagad)</option><option>অন্যান্য</option></select></label><label>নোট<input id="depositNote" placeholder="ঐচ্ছিক"></label><button class="primary">টাকা জমা নিশ্চিত করুন</button></form></article></section>
+    <section id="page-adminrice" class="page hidden"><div class="grid-two"><article class="panel"><h3>মেসের চাল যোগ</h3><form id="stockForm" class="form"><label>পরিমাণ (কেজি)<input id="stockQty" type="number" min="0.01" step="0.01" required></label><label>বিবরণ<input id="stockNote" placeholder="চাল কেনা / প্রাপ্তি"></label><button class="primary">স্টকে যোগ করুন</button></form></article><article class="panel"><h3>আবাসিককে চাল বরাদ্দ</h3><form id="allocateForm" class="form"><label>আবাসিক<select id="riceResident" required></select></label><label>পরিমাণ (কেজি)<input id="riceQty" type="number" min="0.01" step="0.01" required></label><label>বিবরণ<input id="riceNote" placeholder="ঐচ্ছিক"></label><button class="primary">চাল বরাদ্দ করুন</button></form></article></div><article class="panel"><h3>মেসের চালের স্টক</h3><strong id="centralStock" class="big-number">০ কেজি</strong><div id="centralRiceHistory" class="table-wrap"></div></article></section>
+    <section id="page-reports" class="page hidden"><article class="panel"><div class="panel-head"><h3>মাসিক রিপোর্ট</h3><input id="reportMonth" type="month"></div><div id="reportContent"></div><button id="exportCsv" class="secondary">CSV ডাউনলোড</button></article></section>
+    <footer>© <span id="year"></span> MAMABARI SATRABASH · সবার হিসাব, সবার স্বচ্ছতা</footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
