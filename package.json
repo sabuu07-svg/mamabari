@@ -1,2 +1,0 @@
-{ "name": "mamabari-satrabash", "version": "1.0.0", "private": true,
-  "scripts": { "build": "node build.js", "dev": "npx serve ." } }
